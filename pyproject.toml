@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modifiedOtsu"
+version = "0.1.2"
+description = "Numba-accelerated local modified Otsu thresholding following Park et al.'s 2D+time formulation, with an optional 3D extension."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICEN[CS]E*"]
+authors = [
+  {name="John Rick Manzanares", email="jdolormanzanares@impan.pl"}
+]
+dependencies = [
+  "numpy",
+  "numba"
+]
+requires-python = ">=3.9"
+
+[project.optional-dependencies]
+tiff = ["tifffile"]
+plot = ["matplotlib"]
+dev = ["pytest", "tifffile", "build", "twine"]
+
+[project.scripts]
+modified-otsu = "modifiedOtsu.runner:main"
+
+[project.urls]
+Homepage = "https://github.com/jhnrckmnznrs/modifiedOtsu"
+Issues = "https://github.com/jhnrckmnznrs/modifiedOtsu/issues"
